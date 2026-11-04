@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { PlayCircle, X } from 'lucide-react'
+import FallbackImage from '@/src/components/FallbackImage'
 
 // Ganti VIDEO_EMBED_URL dengan URL embed YouTube Anda
 // Contoh: https://www.youtube.com/embed/xxxxxxxxxxx
@@ -50,8 +51,8 @@ export default function VideoSection() {
           ) : (
             <div className="absolute inset-0">
               {/* Thumbnail */}
-              <img
-                src="https://sman16medan.com/assets/img/kegiatanpembelajaran.jpg"
+              <FallbackImage
+                src="/landing/video-classroom.jpg"
                 alt="Video thumbnail"
                 className="w-full h-full object-cover"
               />

@@ -1,4 +1,5 @@
 import { CheckCircle2 } from 'lucide-react'
+import FallbackImage from '@/src/components/FallbackImage'
 
 const points = [
   'Terakreditasi A (Unggul) oleh Badan Akreditasi Nasional',
@@ -35,8 +36,8 @@ export default function AboutSection() {
               di Kota Medan.
             </p>
             <p className="font-body text-slate-600 text-base leading-relaxed mb-8 italic border-l-4 border-amber-400 pl-4">
-              "Menjadi sekolah menengah atas unggulan yang menghasilkan lulusan berkarakter,
-              berprestasi, dan siap bersaing di era global."
+              &ldquo;Menjadi sekolah menengah atas unggulan yang menghasilkan lulusan berkarakter,
+              berprestasi, dan siap bersaing di era global.&rdquo;
             </p>
             <ul className="space-y-3">
               {points.map((point) => (
@@ -51,8 +52,8 @@ export default function AboutSection() {
           {/* Image + Stats */}
           <div>
             <div className="relative h-72 lg:h-96 rounded-2xl overflow-hidden shadow-xl mb-6">
-              <img
-                src="https://sman16medan.com/assets/img/gedungsma.jpg"
+              <FallbackImage
+                src="/landing/school-sign.jpg"
                 alt="SMA Negeri 16 Medan"
                 className="w-full h-full object-cover"
               />

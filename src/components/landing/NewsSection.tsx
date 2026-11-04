@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import FallbackImage from '@/src/components/FallbackImage'
 
 const news = [
   {
-    image: 'https://sman16medan.com/assets/img/olimpiade.jpg',
+    image: '/landing/news-achievement.jpg',
     category: 'Prestasi',
     date: '18 November 2024',
     title: 'Tim Olimpiade Matematika Raih Medali Emas Provinsi',
@@ -11,7 +12,7 @@ const news = [
       'Siswa SMA Negeri 16 Medan berhasil meraih Medali Emas pada ajang Olimpiade Matematika tingkat Provinsi Sumatera Utara, mengharumkan nama sekolah di kancah kompetisi akademik.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/kunjunganindustri.jpg',
+    image: '/landing/news-trophy.jpg',
     category: 'Kegiatan',
     date: '15 November 2024',
     title: 'Kunjungan Industri ke Perusahaan Teknologi',
@@ -19,7 +20,7 @@ const news = [
       'Siswa kelas XI program MIPA dan IPS mengikuti kunjungan industri ke perusahaan teknologi terkemuka sebagai bagian dari penguatan wawasan dunia kerja dan industri.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/lombadebat.jpg',
+    image: '/landing/news-sports.jpg',
     category: 'Prestasi',
     date: '12 November 2024',
     title: 'Juara 1 Lomba Debat Bahasa Inggris',
@@ -60,7 +61,7 @@ export default function NewsSection() {
               className="group rounded-xl overflow-hidden border border-slate-100 shadow-md hover:shadow-lg transition-shadow bg-white"
             >
               <div className="h-48 overflow-hidden">
-                <img
+                <FallbackImage
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

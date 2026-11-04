@@ -6,19 +6,19 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const slides = [
   {
-    image: 'https://sman16medan.com/assets/img/gedungsma.jpg',
+    image: '/landing/school-sign.jpg',
     title: 'Sistem Supervisi Digital\nSMA Negeri 16 Medan',
     subtitle:
       'Platform pengelolaan supervisi pembelajaran yang transparan, terstruktur, dan berbasis data untuk kemajuan mutu pendidikan.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/kegiatanpembelajaran.jpg',
+    image: '/landing/hero-achievement.jpg',
     title: 'Pantau Kualitas\nBelajar Mengajar',
     subtitle:
       'Observasi kelas terstruktur dengan instrumen penilaian terstandar — dari pra konferensi hingga refleksi akhir.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/prestasisiswa.jpg',
+    image: '/landing/hero-award.jpg',
     title: 'Berkarakter, Berprestasi,\nSiap di Era Global',
     subtitle:
       'Mewujudkan visi SMA Negeri 16 Medan melalui peningkatan kompetensi guru yang berkelanjutan dan terukur.',
@@ -49,7 +49,7 @@ export default function HeroCarousel() {
   const slide = slides[current]
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#002147]">
       {/* Background image */}
       <div
         className={`absolute inset-0 transition-opacity duration-300 ${transitioning ? 'opacity-0' : 'opacity-100'}`}
@@ -58,6 +58,7 @@ export default function HeroCarousel() {
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
+        aria-hidden="true"
       />
 
       {/* Dark overlay 40% */}

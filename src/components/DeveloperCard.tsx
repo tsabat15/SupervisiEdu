@@ -11,6 +11,13 @@ const DEV = {
   email: 'izuddintsabat@gmail.com',
 }
 
+const CREDIT = {
+  name: 'Yehezkiel Haganta Tarigan',
+  email: 'yehezkielhaganta@gmail.com',
+  phone: '08382290593',
+  wa: '628382290593',
+}
+
 export default function DeveloperCard() {
   const [open, setOpen] = useState(false)
 
@@ -87,6 +94,33 @@ export default function DeveloperCard() {
                     {DEV.email}
                   </span>
                 </a>
+
+                <div className="border-t border-slate-200 pt-4 mt-4">
+                  <p className="font-body text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                    Kredit Kontributor
+                  </p>
+                  <p className="font-body text-sm font-semibold text-slate-800">
+                    {CREDIT.name}
+                  </p>
+                  <div className="mt-2 space-y-1">
+                    <a
+                      href={`mailto:${CREDIT.email}`}
+                      className="flex items-center gap-2 font-body text-xs text-slate-500 hover:text-amber-600 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-slate-400" />
+                      {CREDIT.email}
+                    </a>
+                    <a
+                      href={`https://wa.me/${CREDIT.wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 font-body text-xs text-slate-500 hover:text-emerald-600 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-slate-400" />
+                      HP/WA: {CREDIT.phone}
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

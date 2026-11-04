@@ -6,7 +6,7 @@ import DeveloperCard from '@/src/components/DeveloperCard'
 
 const news = [
   {
-    image: 'https://sman16medan.com/assets/img/olimpiade.jpg',
+    image: '/landing/news-achievement.jpg',
     category: 'Prestasi',
     date: '18 November 2024',
     title: 'Tim Olimpiade Matematika Raih Medali Emas',
@@ -14,7 +14,7 @@ const news = [
       'Siswa SMA Negeri 16 Medan berhasil meraih Medali Emas pada Olimpiade Matematika tingkat Provinsi Sumatera Utara, mengharumkan nama sekolah di kancah kompetisi akademik.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/kunjunganindustri.jpg',
+    image: '/landing/news-trophy.jpg',
     category: 'Kegiatan',
     date: '15 November 2024',
     title: 'Kunjungan Industri ke Perusahaan Teknologi',
@@ -22,7 +22,7 @@ const news = [
       'Siswa kelas XI program MIPA dan IPS mengikuti kunjungan industri ke perusahaan teknologi terkemuka sebagai bagian dari penguatan wawasan dunia kerja dan industri.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/lombadebat.jpg',
+    image: '/landing/news-sports.jpg',
     category: 'Prestasi',
     date: '12 November 2024',
     title: 'Juara 1 Lomba Debat Bahasa Inggris',
@@ -30,7 +30,7 @@ const news = [
       'Tim debat SMA Negeri 16 Medan meraih Juara 1 pada Lomba Debat Bahasa Inggris tingkat kabupaten, membuktikan kualitas pembinaan akademik dan ekstrakurikuler sekolah.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/classmeeting.jpg',
+    image: '/landing/news-literacy.jpg',
     category: 'Pengumuman',
     date: '10 November 2024',
     title: 'Informasi PPDB Tahun Ajaran 2025/2026',
@@ -38,7 +38,7 @@ const news = [
       'Pendaftaran Peserta Didik Baru (PPDB) tahun ajaran 2025/2026 akan dibuka mulai 1 Juni 2025 dengan 4 jalur pendaftaran: Zonasi, Afirmasi, Perpindahan Tugas, dan Prestasi.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/perpustakaan.jpg',
+    image: '/landing/news-school-sign.jpg',
     category: 'Kegiatan',
     date: '8 November 2024',
     title: 'Launching Perpustakaan Digital',
@@ -46,7 +46,7 @@ const news = [
       'Perpustakaan sekolah kini dilengkapi sistem digital dengan koleksi e-book lebih dari 5.000 judul, memudahkan siswa mengakses referensi belajar kapan saja dan di mana saja.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/timbasket.jpg',
+    image: '/landing/news-nutrition.jpg',
     category: 'Prestasi',
     date: '5 November 2024',
     title: 'Tim Basket Juara DBL Medan Region',
@@ -54,7 +54,7 @@ const news = [
       'Tim basket putra SMA Negeri 16 Medan meraih gelar juara pada kompetisi Development Basketball League (DBL) Medan Region 2024, melanjutkan tradisi prestasi olahraga sekolah.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/studytour.jpg',
+    image: '/landing/news-literacy-event.jpg',
     category: 'Kegiatan',
     date: '2 November 2024',
     title: 'Study Tour Kelas XII ke Destinasi Edukatif',
@@ -62,7 +62,7 @@ const news = [
       'Siswa kelas XII melakukan study tour ke berbagai destinasi edukatif sebagai bagian dari pengayaan wawasan dan penguatan karakter menjelang kelulusan.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/olimpiade.jpg',
+    image: '/landing/video-motivation.png',
     category: 'Pengumuman',
     date: '30 Oktober 2024',
     title: 'Jadwal Ulangan Akhir Semester Ganjil',
@@ -70,7 +70,7 @@ const news = [
       'Ulangan Akhir Semester (UAS) semester ganjil akan dilaksanakan pada tanggal 15–22 Desember 2024 untuk seluruh kelas. Siswa diharapkan mempersiapkan diri dengan baik.',
   },
   {
-    image: 'https://sman16medan.com/assets/img/prestasisiswa.jpg',
+    image: '/landing/news-sports.jpg',
     category: 'Prestasi',
     date: '28 Oktober 2024',
     title: 'Lolos OSN Tingkat Nasional',
