@@ -6,6 +6,12 @@ import KepsekSidebar from '@/src/components/dashboard/kepsek/KepsekSidebar'
 import RmpPdfDownloadButton from '@/src/components/dashboard/RmpPdfDownloadButton'
 import Avatar from '@/src/components/dashboard/Avatar'
 import type { RmpStatus } from '@/src/types/database'
+import TahunAjaranArchive from '@/src/components/dashboard/TahunAjaranArchive'
+import {
+  getTahunAjaranRange,
+  getTahunAjaranStartYear,
+  getTahunAjaranStartYears,
+} from '@/src/lib/tahun-ajaran'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,7 +44,11 @@ function formatDate(value: string) {
   })
 }
 
-export default async function KepsekRmpListPage() {
+export default async function KepsekRmpListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tahun?: string }>
+}) {
   const supabase = await createServerClient()
 
   const {
@@ -46,14 +56,32 @@ export default async function KepsekRmpListPage() {
   } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const { data: rmpData, error: rmpError } = (await supabase
-    .from('rmp_forms')
-    .select('id, judul, tema, status, updated_at, guru_id')
-    .in('status', ['submitted', 'revision', 'approved'])
-    .order('updated_at', { ascending: false })) as unknown as {
-    data: RmpBase[] | null
-    error: { message?: string; code?: string; details?: string; hint?: string } | null
-  }
+  const currentStartYear = getTahunAjaranStartYear()
+  const { tahun } = await searchParams
+  const parsedYear = Number.parseInt(tahun ?? '', 10)
+  const viewedStartYear =
+    Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= currentStartYear
+      ? parsedYear
+      : currentStartYear
+  const { startIso, endIso } = getTahunAjaranRange(viewedStartYear)
+
+  const [{ data: rmpData, error: rmpError }, { data: archiveData }] = (await Promise.all([
+    supabase
+      .from('rmp_forms')
+      .select('id, judul, tema, status, updated_at, guru_id')
+      .in('status', ['submitted', 'revision', 'approved'])
+      .gte('updated_at', startIso)
+      .lt('updated_at', endIso)
+      .order('updated_at', { ascending: false }),
+    supabase
+      .from('rmp_forms')
+      .select('updated_at')
+      .in('status', ['submitted', 'revision', 'approved'])
+      .order('updated_at', { ascending: false }),
+  ])) as unknown as [
+    { data: RmpBase[] | null; error: { message?: string; code?: string; details?: string; hint?: string } | null },
+    { data: { updated_at: string }[] | null },
+  ]
 
   if (rmpError) {
     console.error(
@@ -83,6 +111,10 @@ export default async function KepsekRmpListPage() {
     guru_name: guruMap.get(r.guru_id)?.full_name ?? null,
     guru_avatar_url: guruMap.get(r.guru_id)?.avatar_url ?? null,
   }))
+  const archiveYears = getTahunAjaranStartYears(
+    (archiveData ?? []).map((r) => r.updated_at),
+    currentStartYear,
+  )
 
   return (
     <div className="flex h-screen">
@@ -99,7 +131,8 @@ export default async function KepsekRmpListPage() {
         </header>
 
         <main className="px-4 py-6 md:px-8 md:py-8">
-          {rows.length === 0 ? (
+          <div className="space-y-6">
+            {rows.length === 0 ? (
             <div className="bg-white rounded-xl border border-slate-200 px-6 py-16 text-center">
               <div className="w-14 h-14 rounded-full bg-amber-50 mx-auto flex items-center justify-center mb-4">
                 <BookOpen className="w-6 h-6 text-[#D4AF37]" />
@@ -143,7 +176,7 @@ export default async function KepsekRmpListPage() {
                           <p className="font-body font-medium text-slate-800">
                             {rmp.judul || (
                               <span className="italic text-slate-400">Tanpa Judul</span>
-                            )}
+                              )}
                           </p>
                         </td>
                         <td className="px-5 md:px-6 py-4 font-body text-slate-700">
@@ -194,6 +227,12 @@ export default async function KepsekRmpListPage() {
               </table>
             </div>
           )}
+            <TahunAjaranArchive
+              basePath="/dashboard/kepsek/rmp"
+              years={archiveYears}
+              selectedYear={viewedStartYear}
+            />
+          </div>
         </main>
       </div>
     </div>

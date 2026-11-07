@@ -4,10 +4,20 @@ import { Plus } from 'lucide-react'
 import { createServerClient } from '@/src/utils/supabase/server'
 import GururSidebar from '@/src/components/dashboard/guru/GururSidebar'
 import RmpListClient, { type RmpRow } from '@/src/components/dashboard/guru/RmpListClient'
+import TahunAjaranArchive from '@/src/components/dashboard/TahunAjaranArchive'
+import {
+  getTahunAjaranRange,
+  getTahunAjaranStartYear,
+  getTahunAjaranStartYears,
+} from '@/src/lib/tahun-ajaran'
 
 export const dynamic = 'force-dynamic'
 
-export default async function RmpRiwayatPage() {
+export default async function RmpRiwayatPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tahun?: string }>
+}) {
   const supabase = await createServerClient()
 
   const {
@@ -15,14 +25,39 @@ export default async function RmpRiwayatPage() {
   } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
-  const { data } = (await supabase
-    .from('rmp_forms')
-    .select('id, judul, tema, status, created_at')
-    .eq('guru_id', user.id)
-    .order('created_at', { ascending: false })) as unknown as { data: Omit<RmpRow, 'has_pending_deletion'>[] | null }
+  const currentStartYear = getTahunAjaranStartYear()
+  const { tahun } = await searchParams
+  const parsedYear = Number.parseInt(tahun ?? '', 10)
+  const viewedStartYear =
+    Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= currentStartYear
+      ? parsedYear
+      : currentStartYear
+  const { startIso, endIso } = getTahunAjaranRange(viewedStartYear)
+
+  const [{ data }, { data: archiveData }] = (await Promise.all([
+    supabase
+      .from('rmp_forms')
+      .select('id, judul, tema, status, created_at')
+      .eq('guru_id', user.id)
+      .gte('created_at', startIso)
+      .lt('created_at', endIso)
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('rmp_forms')
+      .select('created_at')
+      .eq('guru_id', user.id)
+      .order('created_at', { ascending: false }),
+  ])) as unknown as [
+    { data: Omit<RmpRow, 'has_pending_deletion'>[] | null },
+    { data: { created_at: string }[] | null },
+  ]
 
   const baseRows = data ?? []
   const rmpIds = baseRows.map((r) => r.id)
+  const archiveYears = getTahunAjaranStartYears(
+    (archiveData ?? []).map((r) => r.created_at),
+    currentStartYear,
+  )
 
   let pendingSet = new Set<string>()
   if (rmpIds.length > 0) {
@@ -64,7 +99,14 @@ export default async function RmpRiwayatPage() {
         </header>
 
         <main className="px-4 py-6 md:px-8 md:py-8">
-          <RmpListClient rows={rows} />
+          <div className="space-y-6">
+            <RmpListClient rows={rows} />
+            <TahunAjaranArchive
+              basePath="/dashboard/guru/rmp"
+              years={archiveYears}
+              selectedYear={viewedStartYear}
+            />
+          </div>
         </main>
       </div>
     </div>

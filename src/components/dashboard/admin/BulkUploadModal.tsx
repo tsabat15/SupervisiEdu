@@ -23,6 +23,7 @@ const VALID_ROLES: Record<string, UserRole> = {
   'kepala sekolah': 'kepsek',
   kepala_sekolah: 'kepsek',
   kepsek: 'kepsek',
+  admin: 'admin',
 }
 
 export default function BulkUploadModal({ onClose, onSuccess, onError }: Props) {
@@ -68,7 +69,7 @@ export default function BulkUploadModal({ onClose, onSuccess, onError }: Props) 
           }
           if (!role) {
             setParseError(
-              `Baris ${i + 2}: Peran "${row['Peran'] ?? row['Role'] ?? row['role']}" tidak valid. Gunakan: Guru, Kepala Sekolah, atau Pengawas.`
+              `Baris ${i + 2}: Peran "${row['Peran'] ?? row['Role'] ?? row['role']}" tidak valid. Gunakan: Guru, Kepala Sekolah, atau Admin.`
             )
             setRows([])
             return
@@ -131,7 +132,7 @@ export default function BulkUploadModal({ onClose, onSuccess, onError }: Props) 
             <span className="font-mono bg-amber-100 px-1 rounded">NIP</span>{' '}
             <span className="mx-1">|</span>
             <span className="font-mono bg-amber-100 px-1 rounded">Peran</span>{' '}
-            <span className="text-amber-600">(Guru / Kepala Sekolah / Pengawas)</span>
+            <span className="text-amber-600">(Guru / Kepala Sekolah / Admin)</span>
           </p>
         </div>
 

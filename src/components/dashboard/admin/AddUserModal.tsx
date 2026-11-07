@@ -14,6 +14,7 @@ interface Props {
 const ROLES: { value: UserRole; label: string }[] = [
   { value: 'guru', label: 'Guru' },
   { value: 'kepsek', label: 'Kepala Sekolah' },
+  { value: 'admin', label: 'Administrator' },
 ]
 
 export default function AddUserModal({ onClose, onSuccess, onError }: Props) {
